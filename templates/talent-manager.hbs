@@ -1,0 +1,49 @@
+<div class="tp-app tp-manager">
+  {{#if trees.length}}
+  <table class="tp-manager-table">
+    <thead>
+      <tr>
+        <th>{{localize "talent-points.talent-manager.name"}}</th>
+        <th>{{localize "talent-points.talent-manager.groups"}}</th>
+        <th>{{localize "talent-points.talent-manager.talents"}}</th>
+        <th>{{localize "talent-points.talent-manager.actions"}}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#each trees as |tree|}}
+      <tr>
+        <td>
+          <strong>{{tree.name}}</strong>
+          {{#if tree.description}}<small>{{tree.description}}</small>{{/if}}
+        </td>
+        <td>{{tree.groups}}</td>
+        <td>{{tree.talents}}</td>
+        <td class="tp-manager-actions">
+          <button type="button" data-tp-action="edit" data-uuid="{{tree.uuid}}" title="{{localize "talent-points.talent-manager.edit"}}">
+            <i class="fas fa-pen"></i>
+          </button>
+          <button type="button" data-tp-action="permissions" data-uuid="{{tree.uuid}}" title="{{localize "talent-points.talent-manager.permissions"}}">
+            <i class="fas fa-user-lock"></i>
+          </button>
+          <button type="button" data-tp-action="delete" data-uuid="{{tree.uuid}}" title="{{localize "talent-points.talent-manager.delete"}}">
+            <i class="fas fa-trash"></i>
+          </button>
+        </td>
+      </tr>
+      {{/each}}
+    </tbody>
+  </table>
+  {{else}}
+  <div class="tp-empty-state">
+    <i class="fas fa-code-branch"></i>
+    <h2>{{localize "talent-points.talent-manager.empty-title"}}</h2>
+    <p>{{localize "talent-points.talent-manager.empty-hint"}}</p>
+  </div>
+  {{/if}}
+
+  <footer class="tp-manager-footer">
+    <button type="button" data-tp-action="create">
+      <i class="fas fa-plus"></i> {{localize "talent-points.talent-manager.create"}}
+    </button>
+  </footer>
+</div>

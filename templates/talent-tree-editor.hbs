@@ -1,0 +1,91 @@
+<div class="tp-app tp-editor">
+  <nav class="tp-toolbar">
+    <div class="tp-toolbar-title">
+      <strong>{{tree.name}}</strong>
+      {{#if tree.description}}<span>{{tree.description}}</span>{{/if}}
+    </div>
+    <div class="tp-toolbar-actions">
+      <button type="button" data-tp-action="configure-tree">
+        <i class="fas fa-cog"></i> {{localize "talent-points.talent-tree-editor.configure-tree"}}
+      </button>
+      <button type="button" data-tp-action="add-group">
+        <i class="fas fa-plus"></i> {{localize "talent-points.talent-tree-editor.new-group"}}
+      </button>
+      <button type="button" data-tp-action="close">
+        <i class="fas fa-times"></i> {{localize "talent-points.form.close"}}
+      </button>
+    </div>
+  </nav>
+
+  {{#if hasGroups}}
+  <main class="tp-groups tp-groups-editor">
+    {{#each groups as |group|}}
+    <section
+      class="tp-group {{#if group.blurBackground}}tp-group-blur{{/if}}"
+      style="--tp-group-color: {{group.color}};"
+      data-group-id="{{group.id}}"
+    >
+      {{#if group.image}}
+      <img class="tp-group-background {{#if group.blurBackground}}tp-blurred{{/if}}" src="{{group.image}}" alt="{{group.name}}" />
+      {{/if}}
+
+      <header class="tp-group-header">
+        <h2>{{group.name}}</h2>
+      </header>
+
+      <div class="tp-group-controls">
+        <button type="button" data-tp-action="move-group-left" data-group-id="{{group.id}}" title="{{localize "talent-points.talent-tree-editor.move-left"}}">
+          <i class="fas fa-arrow-left"></i>
+        </button>
+        <button type="button" data-tp-action="move-group-right" data-group-id="{{group.id}}" title="{{localize "talent-points.talent-tree-editor.move-right"}}">
+          <i class="fas fa-arrow-right"></i>
+        </button>
+        <button type="button" data-tp-action="edit-group" data-group-id="{{group.id}}" title="{{localize "talent-points.talent-tree-editor.edit-group"}}">
+          <i class="fas fa-pen"></i>
+        </button>
+        <button type="button" data-tp-action="delete-group" data-group-id="{{group.id}}" title="{{localize "talent-points.talent-tree-editor.delete-group"}}">
+          <i class="fas fa-trash"></i>
+        </button>
+      </div>
+
+      <div class="tp-grid" style="grid-template: {{group.gridTemplate}};">
+        {{#each group.cells as |cell|}}
+        {{#if cell.empty}}
+        <div class="tp-node tp-node-empty" data-row="{{cell.row}}" data-col="{{cell.col}}" title="{{localize "talent-points.talent-tree-editor.add-talent"}}">
+          <i class="fas fa-plus"></i>
+        </div>
+        {{else}}
+        <div
+          class="tp-node {{cell.cssClass}}"
+          data-talent-id="{{cell.id}}"
+          data-row="{{cell.row}}"
+          data-col="{{cell.col}}"
+          style="{{#if cell.color}}--tp-group-color: {{cell.color}};{{/if}}"
+          title="{{cell.name}}"
+        >
+          <img src="{{cell.image}}" alt="{{cell.name}}" />
+          {{#if cell.points}}
+          <span class="tp-node-points">0/{{cell.points}}</span>
+          {{/if}}
+        </div>
+        {{/if}}
+        {{/each}}
+      </div>
+    </section>
+    {{/each}}
+  </main>
+  {{else}}
+  <div class="tp-empty-state">
+    <i class="fas fa-layer-group"></i>
+    <h2>{{localize "talent-points.talent-tree-editor.no-groups-title"}}</h2>
+    <p>{{localize "talent-points.talent-tree-editor.no-groups-hint"}}</p>
+    <button type="button" data-tp-action="add-group">
+      <i class="fas fa-plus"></i> {{localize "talent-points.talent-tree-editor.new-group"}}
+    </button>
+  </div>
+  {{/if}}
+
+  <footer class="tp-editor-footer">
+    <span><i class="fas fa-info-circle"></i> {{localize "talent-points.talent-tree-editor.help"}}</span>
+  </footer>
+</div>

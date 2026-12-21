@@ -1,0 +1,59 @@
+<div class="tp-form">
+  {{#each sections as |section|}}
+  <fieldset class="tp-form-section">
+    {{#if section.legend}}<legend>{{section.legend}}</legend>{{/if}}
+
+    {{#each section.fields as |field|}}
+    <div class="tp-form-field tp-form-field-{{field.type}}">
+      {{#if field.isCheckbox}}
+      <label class="tp-form-checkbox">
+        <input type="checkbox" name="{{field.name}}" {{#if field.checked}}checked{{/if}} />
+        <span>{{field.label}}</span>
+      </label>
+      {{else}}
+      <label for="tp-field-{{field.name}}">{{field.label}}</label>
+
+      {{#if field.isSelect}}
+      <select id="tp-field-{{field.name}}" name="{{field.name}}">
+        {{#each field.options as |option|}}
+        <option value="{{option.value}}" {{#if option.selected}}selected{{/if}}>{{option.label}}</option>
+        {{/each}}
+      </select>
+      {{else if field.isMultiSelect}}
+      <select id="tp-field-{{field.name}}" name="{{field.name}}" multiple size="6">
+        {{#each field.options as |option|}}
+        <option value="{{option.value}}" {{#if option.selected}}selected{{/if}}>{{option.label}}</option>
+        {{/each}}
+      </select>
+      {{else if field.isNumber}}
+      <input id="tp-field-{{field.name}}" type="number" name="{{field.name}}" value="{{field.displayValue}}" min="{{field.min}}" max="{{field.max}}" step="{{field.step}}" />
+      {{else if field.isColor}}
+      <input id="tp-field-{{field.name}}" type="color" name="{{field.name}}" value="{{field.displayValue}}" />
+      {{else if field.isRequirements}}
+      <textarea id="tp-field-{{field.name}}" name="{{field.name}}" rows="{{field.rows}}" placeholder="{{field.placeholder}}">{{field.displayValue}}</textarea>
+      {{else if field.isScript}}
+      <textarea id="tp-field-{{field.name}}" name="{{field.name}}" rows="{{field.rows}}" class="tp-code" spellcheck="false">{{field.displayValue}}</textarea>
+      {{else if field.isUuidList}}
+      <textarea id="tp-field-{{field.name}}" name="{{field.name}}" rows="{{field.rows}}" spellcheck="false" placeholder="Compendium.world.item.Item.abc123">{{field.displayValue}}</textarea>
+      {{else if field.isTextarea}}
+      <textarea id="tp-field-{{field.name}}" name="{{field.name}}" rows="{{field.rows}}" placeholder="{{field.placeholder}}">{{field.displayValue}}</textarea>
+      {{else}}
+      <input id="tp-field-{{field.name}}" type="text" name="{{field.name}}" value="{{field.displayValue}}" placeholder="{{field.placeholder}}" />
+      {{/if}}
+      {{/if}}
+
+      {{#if field.hint}}<p class="tp-form-hint">{{field.hint}}</p>{{/if}}
+    </div>
+    {{/each}}
+  </fieldset>
+  {{/each}}
+
+  <footer class="tp-form-footer">
+    {{#each buttons as |button|}}
+    <button type="{{button.type}}" {{#if button.action}}data-action="{{button.action}}"{{/if}}>
+      {{#if button.icon}}<i class="{{button.icon}}"></i>{{/if}}
+      {{button.label}}
+    </button>
+    {{/each}}
+  </footer>
+</div>

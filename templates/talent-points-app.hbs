@@ -1,0 +1,79 @@
+<div class="tp-app">
+  {{#if hasTrees}}
+  <nav class="tp-toolbar">
+    <select name="selectedTree" class="tp-tree-select" title="{{localize "talent-points.talent-points-app.select-tree"}}">
+      {{#each treeOptions as |tree|}}
+      <option value="{{tree.key}}" {{#if tree.selected}}selected{{/if}}>{{tree.label}}</option>
+      {{/each}}
+    </select>
+
+    <div class="tp-points" title="{{localize "talent-points.talent-points-app.points-hint"}}">
+      <input
+        type="number"
+        name="points"
+        min="0"
+        step="1"
+        value="{{points}}"
+        {{#unless canEditPoints}}disabled{{/unless}}
+        style="{{#if pointsImage}}background-image: url('{{pointsImage}}');{{/if}}"
+      />
+      <span title="{{localize "talent-points.talent-points-app.earned-hint"}}">{{earned}}</span>
+    </div>
+  </nav>
+
+  {{#if treeDescription}}
+  <p class="tp-tree-description">{{treeDescription}}</p>
+  {{/if}}
+
+  <main class="tp-groups">
+    {{#each groups as |group|}}
+    <section
+      class="tp-group {{#if group.blurBackground}}tp-group-blur{{/if}}"
+      style="--tp-group-color: {{group.color}};"
+      data-group-id="{{group.id}}"
+    >
+      {{#if group.image}}
+      <img class="tp-group-background {{#if group.blurBackground}}tp-blurred{{/if}}" src="{{group.image}}" alt="{{group.name}}" />
+      {{/if}}
+
+      <header class="tp-group-header">
+        {{#if group.showSpent}}
+        <span class="tp-group-points" title="{{localize "talent-points.talent-points-app.group-points"}}">{{group.spent}}</span>
+        {{/if}}
+        <h2>{{group.name}}</h2>
+      </header>
+
+      <div class="tp-grid" style="grid-template: {{group.gridTemplate}};">
+        {{#each group.cells as |cell|}}
+        {{#if cell.empty}}
+        <div class="tp-node tp-node-empty" data-row="{{cell.row}}" data-col="{{cell.col}}" aria-hidden="true"></div>
+        {{else}}
+        <div
+          class="tp-node {{cell.cssClass}}"
+          data-talent-id="{{cell.id}}"
+          data-row="{{cell.row}}"
+          data-col="{{cell.col}}"
+          data-tooltip-class="tp-tooltip"
+          data-tooltip-html="{{cell.tooltip}}"
+          data-tooltip="{{cell.tooltip}}"
+          style="{{#if cell.color}}--tp-group-color: {{cell.color}};{{/if}}"
+        >
+          <img src="{{cell.image}}" alt="{{cell.name}}" />
+          {{#if cell.showPoints}}
+          <span class="tp-node-points">{{cell.spent}}/{{cell.maxPoints}}</span>
+          {{/if}}
+        </div>
+        {{/if}}
+        {{/each}}
+      </div>
+    </section>
+    {{/each}}
+  </main>
+  {{else}}
+  <div class="tp-empty-state">
+    <i class="fas fa-code-branch"></i>
+    <h2>{{localize "talent-points.talent-points-app.empty-title"}}</h2>
+    <p>{{localize "talent-points.talent-points-app.no-trees"}}</p>
+  </div>
+  {{/if}}
+</div>
