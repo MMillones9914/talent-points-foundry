@@ -1,0 +1,318 @@
+@use "tokens" as *;
+
+// --------------------------------------------------------------------------
+// Points widget
+// --------------------------------------------------------------------------
+
+.tp-points {
+  --tp-points-size: calc(var(--tp-node-size) * 1.5);
+  position: absolute;
+  right: 0.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: var(--tp-points-size);
+  height: var(--tp-points-size);
+
+  input[type="number"] {
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    text-align: center;
+    font-size: calc(var(--tp-node-size) * 0.8);
+    font-weight: bold;
+    color: var(--color-light-1, #{$tp-light});
+    @include tp-blur-shadow($tp-black, 3);
+    border: 2px solid var(--color-cool-3, #5a5a5a);
+    border-radius: 50%;
+    background-color: var(--color-cool-5-90, $tp-panel);
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    -moz-appearance: textfield;
+
+    &::-webkit-outer-spin-button,
+    &::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    &:disabled {
+      opacity: 0.9;
+      cursor: not-allowed;
+    }
+  }
+
+  span {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: calc(var(--tp-points-size) * 0.38);
+    height: calc(var(--tp-points-size) * 0.38);
+    transform: translate(25%, 25%);
+    border: 3px solid var(--color-cool-3, #5a5a5a);
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.2);
+    box-shadow: 0 0 3px $tp-black;
+    font-size: var(--font-size-12, 0.75rem);
+    pointer-events: none;
+  }
+}
+
+// --------------------------------------------------------------------------
+// Groups and grid
+// --------------------------------------------------------------------------
+
+.tp-groups {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  width: min-content;
+  max-width: 100%;
+  padding: 0.75rem 0.25rem 1.5rem;
+}
+
+.tp-group {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 240px;
+  height: fit-content;
+  padding: var(--tp-group-padding);
+  border: 4px solid var(--tp-group-color, #{$tp-light});
+  border-radius: var(--tp-radius);
+  box-shadow:
+    0 0 5px var(--tp-group-color, #{$tp-light}) inset,
+    0 0 5px var(--tp-group-color, #{$tp-light});
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  isolation: isolate;
+}
+
+.tp-group-background {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  border: none;
+  border-radius: calc(var(--tp-radius) - 2px);
+  pointer-events: none;
+
+  &.tp-blurred {
+    filter: blur(5px);
+  }
+}
+
+.tp-group-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  transform: translate(-1rem, calc(-1.5rem - 50%));
+  pointer-events: none;
+
+  h2 {
+    margin: 0;
+    border: none;
+    color: var(--tp-group-color, #{$tp-light});
+    font-family: var(--font-h1, inherit);
+    text-align: center;
+    @include tp-blur-shadow($tp-black, 4);
+  }
+}
+
+.tp-group-points {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  aspect-ratio: 1;
+  padding: 0.1rem;
+  border: 1px solid $tp-black;
+  border-radius: 50%;
+  background: var(--tp-group-color, #{$tp-light});
+  box-shadow:
+    0 0 2px $tp-black,
+    0 0 2px $tp-black inset;
+  color: $tp-black;
+  font-family: var(--font-h1, inherit);
+  font-weight: bold;
+}
+
+.tp-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: var(--tp-node-gap);
+  width: min-content;
+  height: min-content;
+}
+
+.tp-links {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+
+  line.inactive {
+    opacity: 0.4;
+    filter: grayscale(1);
+  }
+}
+
+// --------------------------------------------------------------------------
+// Talent nodes
+// --------------------------------------------------------------------------
+
+.tp-node {
+  position: relative;
+  width: var(--tp-node-size);
+  height: var(--tp-node-size);
+  border: 1px solid $tp-black;
+  box-shadow: 0 0 5px 1px $tp-black inset;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    transform 120ms ease,
+    border-color 120ms ease,
+    box-shadow 120ms ease;
+
+  &:hover {
+    transform: scale(1.04);
+  }
+
+  img {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border: none;
+    pointer-events: none;
+    border-radius: inherit;
+  }
+
+  &.round {
+    border-radius: 50%;
+
+    img {
+      border-radius: 50%;
+    }
+  }
+}
+
+.tp-node-points {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  transform: translate(25%, 25%);
+  padding: 0.1rem 0.3rem;
+  border: 1px solid var(--tp-group-color, #{$tp-light});
+  border-radius: 5px;
+  background: var(--color-cool-5-90, $tp-panel);
+  color: var(--color-light-1, #{$tp-light});
+  font-size: var(--font-size-12, 0.7rem);
+  line-height: 1;
+  pointer-events: none;
+}
+
+.tp-node-empty {
+  border-style: dashed;
+  border-color: var(--tp-group-color, #{$tp-light});
+  cursor: default;
+}
+
+// Actor state
+.talent-points-app {
+  .tp-node-empty {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .tp-node:not(.is-unlocked) {
+    img,
+    .tp-node-points {
+      filter: grayscale(1);
+    }
+  }
+
+  .tp-node.can-be-unlocked {
+    border: 2px dashed var(--tp-group-color, #{$tp-light});
+  }
+
+  .tp-node.excluded {
+    border: 2px solid red;
+  }
+
+  .tp-node.is-unlocked {
+    border-style: solid;
+    box-shadow:
+      0 0 5px 1px $tp-black inset,
+      0 0 8px var(--tp-group-color, #{$tp-light});
+  }
+}
+
+// Editor state
+.talent-tree-editor {
+  .tp-node {
+    cursor: grab;
+  }
+
+  .tp-node:active {
+    cursor: grabbing;
+  }
+
+  .tp-node-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.5;
+    cursor: pointer;
+
+    &:hover {
+      opacity: 1;
+      background: color-mix(in srgb, var(--tp-group-color, #{$tp-light}) 20%, transparent);
+    }
+
+    i {
+      pointer-events: none;
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+  }
+}
+
+.tp-group-controls {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  z-index: 4;
+  display: flex;
+  gap: 0.35rem;
+  transform: translateY(50%);
+
+  button {
+    width: auto;
+    aspect-ratio: 1;
+    padding: 0.35rem;
+
+    i {
+      margin: 0;
+    }
+  }
+}

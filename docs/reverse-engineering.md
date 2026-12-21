@@ -26,7 +26,7 @@ This project is a clean-room reimplementation of the mechanics found in the orig
 | `templates/skill-tree-actor.hbs` | `templates/talent-points-app.hbs` |
 | `templates/skill-tree-application.hbs` | `templates/talent-tree-editor.hbs` |
 | `templates/skill-tree-manager.hbs` | `templates/talent-manager.hbs` |
-| `styles/module.css` | `styles/talent-points.css` |
+| `styles/module.css` | `styles/*.scss` → `dist/talent-points.css` |
 | `languages/en.json` | `languages/en.json`, `languages/es.json` |
 
 ## Naming

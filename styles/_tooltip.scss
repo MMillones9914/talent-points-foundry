@@ -1,0 +1,104 @@
+@use "tokens" as *;
+
+.tp-tooltip {
+  figure {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 0;
+    overflow: hidden;
+    border-radius: var(--tp-radius);
+
+    img {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      margin: 0;
+      border: none;
+      border-radius: 0;
+      filter: blur(5px);
+      opacity: 0.6;
+    }
+
+    h1 {
+      width: 100%;
+      margin: 0;
+      padding: 1rem 0;
+      border: none;
+      line-height: normal;
+      @include tp-outline-shadow($tp-black);
+    }
+  }
+
+  p {
+    text-align: left;
+  }
+
+  .tp-tooltip-status {
+    font-weight: bold;
+
+    &.available {
+      color: var(--color-text-hyperlink, #ff6400);
+    }
+  }
+
+  .tp-mutual-exclusion {
+    font-weight: bold;
+  }
+}
+
+.tp-tooltip-requirements {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+  margin-top: 0.5rem;
+  font-size: small;
+
+  strong {
+    flex-basis: 100%;
+  }
+}
+
+.tp-requirement {
+  padding: 0 0.2rem;
+  border: 1px solid currentColor;
+  border-radius: 5px;
+  font-size: smaller;
+
+  &.invalid {
+    color: darkred;
+  }
+}
+
+// Empty states
+.tp-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 220px;
+  padding: 2rem;
+  text-align: center;
+  opacity: 0.9;
+
+  > i {
+    font-size: 2.5rem;
+    opacity: 0.6;
+  }
+
+  h2,
+  p {
+    margin: 0;
+  }
+
+  p {
+    max-width: 40rem;
+    opacity: 0.8;
+  }
+}

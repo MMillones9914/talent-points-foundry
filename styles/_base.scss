@@ -1,0 +1,39 @@
+@use "tokens" as *;
+
+// Custom properties remain overridable per skin/theme at runtime.
+.talent-points-app,
+.talent-tree-editor,
+.talent-manager,
+.talent-points-form-dialog {
+  --tp-node-size: #{$tp-node-size};
+  --tp-node-gap: #{$tp-node-gap};
+  --tp-group-padding: #{$tp-group-padding};
+  --tp-radius: #{$tp-radius};
+}
+
+.talent-points-app,
+.talent-tree-editor {
+  .window-content {
+    max-width: 88vw;
+    max-height: 95vh;
+  }
+
+  .tp-content {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+}
+
+.tp-app {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-height: 0;
+  width: 100%;
+}
+
+.tp-scrollable,
+.tp-groups {
+  overflow: auto;
+}

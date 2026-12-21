@@ -1,0 +1,42 @@
+// ==========================================================================
+// Talent Points - design tokens and reusable mixins
+// ==========================================================================
+
+@use "sass:list";
+
+$tp-node-size: 3.25rem;
+$tp-node-gap: 1.5rem;
+$tp-group-padding: 1rem;
+$tp-radius: 6px;
+
+$tp-black: #000;
+$tp-light: #fff;
+$tp-panel: rgba(20, 20, 20, 0.9);
+$tp-border: rgba(255, 255, 255, 0.15);
+
+@mixin tp-inline-button {
+  width: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+/// Repeated soft glow, as used by Foundry headers and point counters.
+@mixin tp-blur-shadow($color: $tp-black, $count: 2) {
+  $shadows: ();
+
+  @for $i from 1 through $count {
+    $shadows: list.append($shadows, 0 0 2px $color, comma);
+  }
+
+  text-shadow: $shadows;
+}
+
+/// Four-way outline used by tooltip headings.
+@mixin tp-outline-shadow($color: $tp-black) {
+  text-shadow:
+    -1px -1px 0 $color,
+     1px -1px 0 $color,
+    -1px  1px 0 $color,
+     1px  1px 0 $color;
+}

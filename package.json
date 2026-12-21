@@ -1,8 +1,8 @@
 {
   "name": "talent-points",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
-  "description": "Free, system-agnostic talent trees for Foundry VTT. TypeScript + Handlebars + CSS.",
+  "description": "Free, system-agnostic talent trees for Foundry VTT. TypeScript + Handlebars + SCSS.",
   "license": "MIT",
   "type": "module",
   "scripts": {
@@ -15,6 +15,7 @@
   },
   "devDependencies": {
     "esbuild": "^0.25.0",
+    "sass": "^1.93.0",
     "typescript": "^5.7.0"
   }
 }

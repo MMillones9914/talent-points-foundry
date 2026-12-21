@@ -1,6 +1,6 @@
 # Talent Points
 
-Free, system-agnostic talent trees for **Foundry VTT** (v12–v14), written in **TypeScript**, rendered with **Handlebars**, and styled with plain **CSS**.
+Free, system-agnostic talent trees for **Foundry VTT** (v12–v14), written in **TypeScript**, rendered with **Handlebars** templates, and styled with **SCSS** compiled to CSS at build time.
 
 Talent Points is a clean-room reimplementation of the ideas behind paid/ supporter-only skill-tree modules. It has no signature check, no paywall and no runtime dependency beyond Foundry VTT itself.
 
@@ -90,7 +90,9 @@ TalentPoints/
 │   └── main.ts                 entry point and hooks
 ├── templates/                  Handlebars templates
 ├── languages/                  en + es
-├── styles/talent-points.css
+├── styles/                     SCSS sources (_tokens, _base, _toolbar, ...)
+│   └── talent-points.scss      entry point -> dist/talent-points.css
+├── dist/                       built JS + CSS consumed by Foundry
 └── docs/                       architecture and reverse-engineering notes
 ```
 

@@ -5,7 +5,7 @@ Talent Points is split into four layers. The dependency direction is always inwa
 ```
 ┌──────────────────────────────────────────────────────────────┐
 │ Foundry VTT                                                  │
-│  ApplicationV2 apps, Handlebars templates, CSS, hooks         │
+│  ApplicationV2 apps, Handlebars templates, SCSS, hooks        │
 └───────────────────────────────┬──────────────────────────────┘
                                 │
 ┌───────────────────────────────▼──────────────────────────────┐
@@ -136,9 +136,11 @@ Adds the **Talent Tree** button to actor sheets and the editor button to talent-
 - `form-dialog.ts` — generic typed form dialog shared by the editors.
 - `base-app.ts` — ApplicationV2 + Handlebars mixin alias.
 
-## 3. UI templates and CSS
+## 3. UI templates and SCSS
 
 Handlebars templates are deliberately dumb: they receive precomputed cell objects and only render markup. All rule decisions happen before rendering.
+
+Styles live in `styles/*.scss`. `styles/talent-points.scss` pulls in the partials (`_tokens`, `_base`, `_toolbar`, `_tree`, `_tooltip`, `_manager`, `_forms`, `_responsive`) and `scripts/build.mjs` compiles them to `dist/talent-points.css`, which is the file listed in `module.json`. The generated CSS is committed so Foundry can load the module straight from the repository.
 
 The editor and actor view both draw links by measuring node positions with `getBoundingClientRect()` and inserting an SVG overlay. Old overlays are removed before each redraw so resizing does not duplicate lines.
 

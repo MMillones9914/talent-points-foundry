@@ -2,7 +2,7 @@
   "id": "talent-points",
   "title": "Talent Points",
   "description": "Free, system-agnostic talent trees for Foundry VTT. Build trees with a journal, spend points on actors, and extend the logic through a typed API.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "license": "MIT",
   "authors": [
     {
@@ -22,7 +22,7 @@
     }
   ],
   "esmodules": ["dist/talent-points.js"],
-  "styles": ["styles/talent-points.css"],
+  "styles": ["dist/talent-points.css"],
   "packs": [],
   "relationships": {
     "requires": []
